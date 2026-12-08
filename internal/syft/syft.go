@@ -79,7 +79,13 @@ func (s *Syft) ExecuteSyft(img *oci.RegistryImage, catalogers []string) (string,
 	if err != nil {
 		return "", err
 	}
-	opts := image.RegistryOptions{InsecureUseHTTP: internal.OperatorConfig.InsecureHttpRegistry, Credentials: internaloci.ResolveCredentials(img, s.proxyRegistryMap)}
+	credentials := anonymousRegistryCredentials(img.ImageID, internal.OperatorConfig.AnonymousRegistries)
+	if credentials == nil {
+		credentials = internaloci.ResolveCredentials(img, s.proxyRegistryMap)
+	} else {
+		logrus.WithField("registry", credentials[0].Authority).Debug("Using anonymous authentication for Syft scan")
+	}
+	opts := image.RegistryOptions{InsecureUseHTTP: internal.OperatorConfig.InsecureHttpRegistry, Credentials: credentials}
 	src, err := getSource(context.Background(), &opts, img.ImageID)
 	// revert image info to the original value - we want to register with original names
 	img.Image = oriImage

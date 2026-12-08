@@ -47,6 +47,7 @@ type Config struct {
 	OciToken                         string   `yaml:"ociToken" env:"SBOM_OCI_TOKEN" flag:"oci-token"`
 	FallbackPullSecret               string   `yaml:"fallbackPullSecret" env:"SBOM_FALLBACK_PULL_SECRET" flag:"fallback-pull-secret"`
 	RegistryProxies                  []string `yaml:"registryProxy" env:"SBOM_REGISTRY_PROXY" flag:"registry-proxy"`
+	AnonymousRegistries              []string `yaml:"anonymousRegistries" env:"SBOM_ANONYMOUS_REGISTRIES" flag:"anonymous-registries"`
 	FormatVersion                    string   `yaml:"formatVersion" env:"SBOM_FORMAT_VERSION" flag:"format-version"`
 	StripCpes                        bool     `yaml:"stripCpes" env:"SBOM_STRIP_CPES" flag:"strip-cpes"`
 	SyftCatalogers                   []string `yaml:"syftCatalogers" env:"SBOM_SYFT_CATALOGERS" flag:"syft-catalogers"`
@@ -99,17 +100,18 @@ var (
 	ConfigKeyRetryInterval                                   = "retry-interval"
 	ConfigKeyReconcileInterval                               = "reconcile-interval"
 	/* #nosec */
-	ConfigKeyJobImagePullSecret = "job-image-pull-secret"
-	ConfigKeyJobTimeout         = "job-timeout"
-	ConfigKeyOciRegistry        = "oci-registry"
-	ConfigKeyOciUser            = "oci-user"
-	ConfigKeyOciToken           = "oci-token"
-	ConfigKeyFallbackPullSecret = "fallback-pull-secret"
-	ConfigKeyRegistryProxy      = "registry-proxy"
-	ConfigKeyFormatVersion      = "format-version"
-	ConfigKeyStripCpes          = "strip-cpes"
-	ConfigKeySyftCatalogers     = "syft-catalogers"
-	ConfigKeySyftScopeRules     = "syft-catalogers-scope-rules"
+	ConfigKeyJobImagePullSecret  = "job-image-pull-secret"
+	ConfigKeyJobTimeout          = "job-timeout"
+	ConfigKeyOciRegistry         = "oci-registry"
+	ConfigKeyOciUser             = "oci-user"
+	ConfigKeyOciToken            = "oci-token"
+	ConfigKeyFallbackPullSecret  = "fallback-pull-secret"
+	ConfigKeyRegistryProxy       = "registry-proxy"
+	ConfigKeyAnonymousRegistries = "anonymous-registries"
+	ConfigKeyFormatVersion       = "format-version"
+	ConfigKeyStripCpes           = "strip-cpes"
+	ConfigKeySyftCatalogers      = "syft-catalogers"
+	ConfigKeySyftScopeRules      = "syft-catalogers-scope-rules"
 	/* #nosec */
 	ConfigKeyDependencyTrackWifTokenFile      = "dtrack-wif-token-file"
 	ConfigKeyDependencyTrackWifProvider       = "dtrack-wif-provider"
